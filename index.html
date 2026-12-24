@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183b2b">
+<title>Verger Thompson</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Verger Thompson">
+<style>
+:root{--green:#183b2b;--line:#333;--bg:#f1f4f1}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#172019}
+header{background:var(--green);color:white;padding:15px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header h1{font-size:23px;letter-spacing:1px;margin:0;display:flex;align-items:center;gap:9px}header .brand-icon{width:38px;height:38px;object-fit:contain;background:transparent;display:block}
+header span{font-size:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px;max-width:1000px;margin:auto;align-items:center}.menu-wrap{position:relative}.menu-pop{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:20;min-width:230px;background:white;border:1px solid #b8c6bc;border-radius:10px;box-shadow:0 8px 24px #0002;padding:6px}.menu-pop.open{display:grid;gap:4px}.menu-pop button{width:100%;text-align:left;border:0;background:white;color:var(--green);padding:10px;border-radius:6px}.menu-pop button:hover{background:#e5ece7}.lang-btn{margin-left:auto!important;background:#e5ece7!important;color:var(--green)!important}
+button{cursor:pointer;font:inherit}
+nav button{border:1px solid #b8c6bc;border-radius:8px;padding:10px 12px;background:white;color:var(--green);font-weight:bold}
+main{max-width:1000px;margin:auto;padding:0 12px 30px}
+.panel{background:white;border-radius:12px;padding:14px;margin:0 0 14px;box-shadow:0 2px 9px #0001}
+.panel h2{font-size:18px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:bold}
+.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid #aab5ac;border-radius:6px;padding:9px;font:inherit;font-weight:normal;background:white}
+.field textarea{min-height:54px;resize:vertical}
+.full{grid-column:1/-1}
+.products{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;table-layout:fixed}
+.products th,.products td{border:1px solid #555;padding:4px;text-align:left;overflow-wrap:anywhere}
+.products th{text-align:center}
+.products input{width:100%;min-width:0;border:0;padding:5px 2px;font-size:12px;background:transparent}
+.products .rowhead{width:26%;font-weight:bold}
+.checks{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+.checks label{font-size:13px;font-weight:normal;display:flex;align-items:center;gap:3px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.actions button{background:var(--green);color:white;border:0;border-radius:8px;padding:11px 13px;font-weight:bold}
+.actions .secondary{background:#e5ece7;color:var(--green)}
+.muted{color:#657168;font-size:13px}
+.report{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #ddd;padding:12px 0}
+.report:last-child{border:0}
+.report small{display:block;color:#657168;margin-top:4px}
+.report-actions{display:flex;gap:5px;flex-wrap:wrap}
+.report-actions button{border:0;border-radius:6px;padding:7px 9px;background:#e5ece7;color:var(--green);font-weight:bold}
+.hidden{display:none!important}
+#paper{display:none;background:#fff;color:#111;width:100%;font-family:Arial,Helvetica,sans-serif;font-size:9.5pt;padding:7mm 8mm}
+.paper-title{text-align:center;font-size:15pt;font-weight:bold;margin:0 0 7mm}
+.p-row{display:flex;gap:5mm;align-items:end;margin:0 0 2.5mm}
+.p-item{flex:1;min-width:0}
+.p-label{font-weight:bold}
+.p-line{display:inline-block;vertical-align:baseline;line-height:1.2;border-bottom:1px solid #222;min-width:20mm}
+.p-write{border-bottom:1px solid #333;height:6mm;margin:0 0 1mm}
+.p-section{font-weight:bold;margin-top:3mm}
+.p-table{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:2mm;font-size:8.5pt}
+.p-table td,.p-table th{border:1px solid #222;padding:1.5mm 1mm;vertical-align:top;overflow-wrap:anywhere}
+.p-table th{font-weight:bold;text-align:center}
+.p-table .rowhead{width:24%;font-weight:bold}
+.p-table .productcell{height:10mm}
+.p-table .qtycell{height:16mm}
+.p-table .totalcell{height:10mm}
+.p-small{font-size:8.5pt}
+.p-checks{display:flex;justify-content:space-between;gap:2mm;flex-wrap:wrap}
+.p-checks span{white-space:nowrap}
+.p-footer{font-size:8pt;text-align:center;margin-top:5mm}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:11px}header h1{font-size:20px}.products{font-size:10px}.products .rowhead{width:29%}.products input{font-size:10px}}
+header{padding-top:calc(15px + env(safe-area-inset-top));padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}
+body{padding-bottom:env(safe-area-inset-bottom)}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media screen and (max-width:700px){.field input,.field select,.field textarea,.products input{font-size:16px}.products{min-width:640px}.products .rowhead{width:120px;position:sticky;left:0;background:white}.products input{min-height:40px}nav button,.actions button{min-height:44px}}
+@media print{
+ @page{size:A4 portrait;margin:7mm}
+ body{background:white}
+ header,nav,.no-print,#savedPanel,.appform-heading{display:none!important}
+ main{max-width:none;padding:0}
+ .panel{box-shadow:none;border-radius:0;padding:0;margin:0}
+ #formPanel{display:none!important}
+ #paper{display:block!important;padding:0}
+}
+body.lang-en .appform-heading:after{content:""}
+</style>
+</head>
+<body>
+<header><h1><img class="brand-icon" src="verge-logo.png" alt="Logotipo Verger Thompson">VERGER THOMPSON</h1><span id="status">Reportes de fumigación</span></header>
+<nav class="no-print">
+<div class="menu-wrap"><button id="menuToggle" aria-expanded="false" onclick="toggleMenu()">☰ Menú</button>
+<div id="menuPop" class="menu-pop">
+<button data-action="new" onclick="menuAction('new')">＋ Nuevo reporte</button>
+<button data-action="save" onclick="menuAction('save')">Guardar reporte</button>
+<button data-action="history" onclick="menuAction('history')">Historial de reportes</button>
+<button data-action="pdf" onclick="menuAction('pdf')">Exportar a PDF</button>
+<button data-action="export" onclick="menuAction('export')">Exportar todos (respaldo)</button>
+<button data-action="import" onclick="menuAction('import')">Importar respaldo</button>
+<button id="installBtn" class="hidden" onclick="installApp()">Instalar app</button>
+</div></div>
+<button id="langToggle" class="lang-btn" onclick="toggleLanguage()">EN English</button>
+<input id="importFile" type="file" accept="application/json,.json" class="hidden" onchange="importBackup(event)">
+</nav>
+<main>
+<section id="formPanel" class="panel">
+<h2 class="appform-heading">Nuevo reporte de fumigación</h2>
+<form id="appform">
+<div class="grid">
+<label class="field full">Huerta que se va a fumigar<input id="orchard" placeholder="Nombre de la huerta"></label>
+<label class="field">Nombre / operador<input id="operator" placeholder="Escribe el nombre del operador" required></label>
+<label class="field">Fecha<input id="date" type="date" required></label>
+<label class="field">Tractor<input id="tractor"></label>
+<label class="field">Modelo de aspersor<input id="sprinkler"></label>
+<label class="field full">Calibración y chorros (Km/h, RPM, barras, velocidad)<textarea id="calibration"></textarea></label>
+<label class="field full">Equipo limpiado e inspeccionado<textarea id="equipment"></textarea></label>
+<label class="field">HA / TANK<input id="hatank"></label>
+<label class="field">Hectáreas tratadas<input id="hectares" type="number" step="any"></label>
+</div>
+<h2 style="margin-top:18px">Productos utilizados</h2>
+<div class="table-scroll"><table class="products">
+<thead><tr><th class="rowhead">Dato</th><th>Producto 1</th><th>Producto 2</th><th>Producto 3</th><th>Producto 4</th><th>Producto 5</th></tr></thead>
+<tbody>
+<tr><td class="rowhead">Producto / nombre</td><td><input id="p1" aria-label="Producto 1"></td><td><input id="p2" aria-label="Producto 2"></td><td><input id="p3" aria-label="Producto 3"></td><td><input id="p4" aria-label="Producto 4"></td><td><input id="p5" aria-label="Producto 5"></td></tr>
+<tr><td class="rowhead">Mezcla en tanque</td><td><input id="mix1"></td><td><input id="mix2"></td><td><input id="mix3"></td><td><input id="mix4"></td><td><input id="mix5"></td></tr>
+<tr><td class="rowhead">Cantidad por hectárea aplicada por producto</td><td><input id="qty1"></td><td><input id="qty2"></td><td><input id="qty3"></td><td><input id="qty4"></td><td><input id="qty5"></td></tr>
+<tr><td class="rowhead">Cantidad total de producto utilizado</td><td><input id="total1"></td><td><input id="total2"></td><td><input id="total3"></td><td><input id="total4"></td><td><input id="total5"></td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:12px">
+<label class="field full">Total de litros utilizados<input id="liters"></label>
+<label class="field full">Fuente de agua (si no hay, escribir 450)<input id="water"></label>
+</div>
+<div class="field" style="margin-top:12px">Condiciones climáticas
+<div class="checks">
+<label><input type="checkbox" name="weather" value="SOLEADO"> Soleado</label>
+<label><input type="checkbox" name="weather" value="NUBLADO"> Nublado</label>
+<label><input type="checkbox" name="weather" value="CALIENTE"> Caliente</label>
+<label><input type="checkbox" name="weather" value="LLUVIOSO"> Lluvioso</label>
+<label><input type="checkbox" name="weather" value="VENTOSO"> Ventoso</label>
+</div></div>
+<label class="field" style="margin-top:12px">Temperatura (°C)<input id="temperature" type="text" inputmode="decimal" placeholder="Ej. 22"></label>
+<div class="field" style="margin-top:12px">Variedades
+<div class="checks">
+<label><input type="checkbox" name="variety" value="PAU"> PAU</label><label><input type="checkbox" name="variety" value="JERSEY"> JERSEY</label><label><input type="checkbox" name="variety" value="LOBO"> LOBO</label><label><input type="checkbox" name="variety" value="MC"> MC</label><label><input type="checkbox" name="variety" value="SP"> SP</label><label><input type="checkbox" name="variety" value="CORT"> CORT</label><label><input type="checkbox" name="variety" value="EMP"> EMP</label><label><input type="checkbox" name="variety" value="SUN"> SUN</label><label><input type="checkbox" name="variety" value="GALA"> GALA</label><label><input type="checkbox" name="variety" value="ALL"> ALL / TODO</label>
+</div></div>
+<label class="field" style="margin-top:12px">Bloque tratado<textarea id="block"></textarea></label>
+<div class="actions no-print">
+<button type="button" onclick="saveReport()">Guardar reporte</button>
+<button type="button" onclick="previewPDF()">Vista previa / PDF</button>
+<button type="button" onclick="shareReport()">Compartir</button>
+</div>
+<p class="muted no-print">Los reportes se guardan en este dispositivo y navegador. Para conservarlos, no borres los datos del navegador. La opción PDF abre la ventana de impresión: elige “Guardar como PDF”.</p>
+</form>
+</section>
+<section id="savedPanel" class="panel hidden no-print">
+<h2>Reportes guardados</h2>
+<p class="muted">Selecciona un reporte para consultarlo, editarlo o compartirlo.</p>
+<div id="savedList"></div>
+</section>
+<section id="paper">
+<div class="paper-title" style="display:flex;align-items:center;justify-content:center;gap:7px"><img src="verge-logo.png" alt="" style="width:25px;height:25px;object-fit:contain"> <span>VERGER THOMPSON</span></div>
+<div style="text-align:center;margin:-5mm 0 5mm;font-size:10pt"><b>Huerta / Orchard:</b> <span id="pr-orchard" style="display:inline-block;min-width:55mm;border-bottom:1px solid #222;min-height:5mm"></span></div>
+<div class="p-row">
+<div class="p-item"><span class="p-label">Operator/ Operador</span> <span class="p-line" id="pr-operator" style="width:55%"></span></div>
+<div class="p-item"><span class="p-label">Date / Fecha:</span> <span id="pr-date"></span></div>
+</div>
+<div class="p-row"><div class="p-item"><span class="p-label">Tractor:</span> <span class="p-line" id="pr-tractor" style="width:55%"></span></div><div class="p-item"><span class="p-label">Sprinkler Model/ Modelo aspersor</span> <span class="p-line" id="pr-sprinkler" style="width:45%"></span></div></div>
+<div class="p-section">Calibration and jets<br><span class="p-small">Calibración y Chorro</span></div>
+<div class="p-small">(Km/h, R.P.M, Bars, Speed / Km/h, Revoluciones por minuto, Barras, Velocidad)</div>
+<div class="p-write" id="pr-calibration"></div><div class="p-write"></div><div class="p-write"></div>
+<div class="p-section">Equipment cleaned and inspected / Equipo limpiado e inspeccionado:</div><div class="p-write" id="pr-equipment"></div>
+<div class="p-row" style="margin-top:3mm"><div class="p-item"><b>HA /TANK</b> <span class="p-line" id="pr-hatank" style="width:45%"></span></div><div class="p-item"><b>hectare treated:</b> <span id="pr-hectares"></span><br><span class="p-small">hectárea tratada:</span></div></div>
+<table class="p-table">
+<thead><tr><th class="rowhead"></th><th>Product /<br>Producto 1</th><th>Product /<br>Producto 2</th><th>Product /<br>Producto 3</th><th>Product /<br>Producto 4</th><th>Product /<br>Producto 5</th></tr></thead>
+<tbody>
+<tr><td class="rowhead">Tank Mixing<br>Mezcla en tanque</td><td class="productcell" id="pr-mix1"></td><td id="pr-mix2"></td><td id="pr-mix3"></td><td id="pr-mix4"></td><td id="pr-mix5"></td></tr>
+<tr><td class="rowhead">Quantity per hectare applied by product<br>Cantidad por hectárea aplicada por producto</td><td class="qtycell" id="pr-qty1"></td><td id="pr-qty2"></td><td id="pr-qty3"></td><td id="pr-qty4"></td><td id="pr-qty5"></td></tr>
+<tr><td class="rowhead">Total quantity of products used<br>Cantidad total de productos utilizados</td><td class="totalcell" id="pr-total1"></td><td id="pr-total2"></td><td id="pr-total3"></td><td id="pr-total4"></td><td id="pr-total5"></td></tr>
+</tbody></table>
+<div class="p-row" style="margin-top:4mm"><div class="p-item"><b>Total liters used / Total de litros utilizados</b> <span class="p-line" id="pr-liters" style="width:35%"></span> <b>Liter / Litros</b></div></div>
+<div><b>Water Source, if nothing at 450</b><br><span class="p-small">Fuente de Agua, si no hay nada en 450</span> <span class="p-line" id="pr-water" style="width:45%"></span></div>
+<div class="p-section">Weather Conditions: <span style="font-weight:normal">SUNNY　 CLOUDY　 HOT　 RAINY　 WINDY</span><br><span class="p-small">Condiciones Climáticas</span></div>
+<div class="p-checks p-small" id="pr-weather"></div>
+<div style="margin-top:2mm"><b>Temperature / Temperatura:</b> <span class="p-line" id="pr-temperature" style="width:25%"></span> <b>°C</b></div>
+<div class="p-section">Varieties / Variedades: <span id="pr-varieties" class="p-var" style="font-weight:normal"></span></div>
+<div class="p-section">Treated Block / Bloque Tratado:</div><div class="p-write" id="pr-block"></div><div class="p-write"></div>
+<div class="p-footer">All the information requested is of major importance. Please complete it carefully. Thank you for your cooperation.<br>Toda la información solicitada es de gran importancia. Por favor, complete cuidadosamente.<br>Gracias por su cooperación.</div>
+</section>
+</main>
+<script>
+const ids=['orchard','operator','date','tractor','sprinkler','calibration','equipment','hatank','hectares','p1','p2','p3','p4','p5','mix1','mix2','mix3','mix4','mix5','qty1','qty2','qty3','qty4','qty5','total1','total2','total3','total4','total5','liters','water','block','temperature'];
+let currentId=null;
+const $=id=>document.getElementById(id);
+function today(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function values(){const o={};ids.forEach(id=>o[id]=$(id).value);o.weather=[...document.querySelectorAll('input[name="weather"]:checked')].map(x=>x.value);o.variety=[...document.querySelectorAll('input[name="variety"]:checked')].map(x=>x.value);o.id=currentId||String(Date.now());o.savedAt=new Date().toISOString();return o}
+function applyValues(o){ids.forEach(id=>$(id).value=o[id]||'');document.querySelectorAll('input[name="weather"],input[name="variety"]').forEach(x=>x.checked=(x.name==='weather'?(o.weather||[]):(o.variety||[])).includes(x.value));currentId=o.id||null}
+// Almacenamiento local del dispositivo. No se transmite información a servidores.
+const DB_NAME='VergeThompsonLocalDB', DB_STORE='reports';
+let dbPromise=null;
+function openLocalDB(){
+  if(!('indexedDB' in window)) return Promise.resolve(null);
+  if(!dbPromise) dbPromise=new Promise(resolve=>{
+    const req=indexedDB.open(DB_NAME,1);
+    req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE,{keyPath:'id'});};
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>resolve(null);
+  });
+  return dbPromise;
+}
+// Sync-compatible cache for UI plus durable local IndexedDB writes.
+let reportsCache=null;
+function allReports(){if(reportsCache)return reportsCache;try{return JSON.parse(localStorage.getItem('vergeThompsonReports')||'[]')}catch(e){return []}}
+function storeReports(list){
+  reportsCache=list;
+  try{localStorage.setItem('vergeThompsonReports',JSON.stringify(list))}catch(e){}
+  openLocalDB().then(db=>{if(!db)return;const tx=db.transaction(DB_STORE,'readwrite');const store=tx.objectStore(DB_STORE);store.clear();list.forEach(item=>store.put(item));});
+}
+async function hydrateLocalReports(){
+  const db=await openLocalDB();if(!db)return;
+  return new Promise(resolve=>{const req=db.transaction(DB_STORE,'readonly').objectStore(DB_STORE).getAll();req.onsuccess=()=>{const rows=req.result||[];if(rows.length){reportsCache=rows;try{localStorage.setItem('vergeThompsonReports',JSON.stringify(rows))}catch(e){}renderSaved()}resolve();};req.onerror=()=>resolve();});
+}
+function saveReport(){if(!$('operator').value.trim()){$('operator').focus();alert(appLanguage==='es'?'Escribe el nombre del operador.':'Enter the operator name.');return}if(!$('date').value)$('date').value=today();const o=values();let list=allReports();const idx=list.findIndex(x=>x.id===o.id);if(idx>=0)list[idx]=o;else list.unshift(o);storeReports(list);currentId=o.id;$('status').textContent='Reporte guardado';renderSaved();alert('Reporte guardado en este dispositivo.')}
+function newReport(){currentId=null;$('appform').reset();$('date').value=today();$('status').textContent='Nuevo reporte';$('formPanel').classList.remove('hidden');$('savedPanel').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+function showForm(){$('formPanel').classList.remove('hidden');$('savedPanel').classList.add('hidden')}
+function showSaved(){$('formPanel').classList.add('hidden');$('savedPanel').classList.remove('hidden');renderSaved();window.scrollTo({top:0,behavior:'smooth'})}
+function renderSaved(){const list=allReports();const host=$('savedList');host.innerHTML='';if(!list.length){host.innerHTML='<p class="muted">Todavía no hay reportes guardados.</p>';return}list.forEach(o=>{const div=document.createElement('div');div.className='report';const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=o.operator||(appLanguage==='es'?'Sin nombre':'No name');const small=document.createElement('small');small.textContent=(o.date||(appLanguage==='es'?'Sin fecha':'No date'))+' · '+(appLanguage==='es'?'Bloque: ':'Block: ')+(o.block||(appLanguage==='es'?'No especificado':'Not specified'));info.append(strong,small);const acts=document.createElement('div');acts.className='report-actions';[[appLanguage==='es'?'Abrir':'Open',()=>{applyValues(o);showForm();$('status').textContent='Reporte guardado abierto';window.scrollTo({top:0,behavior:'smooth'})}],['PDF',()=>{applyValues(o);previewPDF()}],[appLanguage==='es'?'Compartir':'Share',()=>{applyValues(o);shareReport()}],[appLanguage==='es'?'Borrar':'Delete',()=>{if(confirm(appLanguage==='es'?'¿Borrar este reporte guardado?':'Delete this saved report?')){storeReports(allReports().filter(x=>x.id!==o.id));renderSaved()}}]].forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;acts.appendChild(b)});div.append(info,acts);host.appendChild(div)})}
+function setText(id,v){$(id).textContent=v||''}
+function fillPaper(o=values()){
+setText('pr-orchard',o.orchard);setText('pr-operator',o.operator);setText('pr-date',o.date);setText('pr-tractor',o.tractor);setText('pr-sprinkler',o.sprinkler);setText('pr-calibration',o.calibration);setText('pr-equipment',o.equipment);setText('pr-hatank',o.hatank);setText('pr-hectares',o.hectares);setText('pr-liters',o.liters);setText('pr-water',o.water);setText('pr-block',o.block);setText('pr-temperature',o.temperature);
+for(let i=1;i<=5;i++){setText('pr-mix'+i,o['p'+i]+(o['mix'+i]?' — '+o['mix'+i]:''));setText('pr-qty'+i,o['qty'+i]);setText('pr-total'+i,o['total'+i])}
+$('pr-weather').innerHTML='';['SOLEADO','NUBLADO','CALIENTE','LLUVIOSO','VENTOSO'].forEach(v=>{const s=document.createElement('span');s.textContent=(o.weather||[]).includes(v)?'☒ '+v:'☐ '+v;$('pr-weather').appendChild(s)});setText('pr-varieties',(o.variety||[]).join('   '));
+}
+function previewPDF(){fillPaper();$('status').textContent='Vista previa del reporte';window.print()}
+function safeFilename(o){return 'Verger-Thompson-'+(o.date||today())+'-'+(o.operator||'reporte').replace(/[^a-z0-9_-]/gi,'_').slice(0,30)}
+async function shareReport(){const o=values();fillPaper(o);if(navigator.share){try{await navigator.share({title:'Verger Thompson - '+(o.date||''),text:'Reporte de fumigación de '+(o.orchard||'')+'; operador '+(o.operator||'')+'. Para compartir el PDF, primero elige “Vista previa / PDF” y guárdalo.'})}catch(e){}}else{alert('Para compartir el PDF: pulsa “Vista previa / PDF”, selecciona “Guardar como PDF” y después adjunta el archivo desde WhatsApp o correo.')} }
+let appLanguage=localStorage.getItem('vergeThompsonLanguage')||'es';
+const translations={
+ 'Temperatura (°C)':'Temperature (°C)',
+ 'Huerta que se va a fumigar':'Orchard to be sprayed',
+ 'Reportes de fumigación':'Spray Reports','Nuevo reporte de fumigación':'New Spray Report','Nombre / operador':'Name / Operator','Escribe el nombre del operador':'Enter operator name','Fecha':'Date','Tractor':'Tractor','Modelo de aspersor':'Sprayer Model','Calibración y chorros (Km/h, RPM, barras, velocidad)':'Calibration and nozzles (Km/h, RPM, bars, speed)','Equipo limpiado e inspeccionado':'Equipment cleaned and inspected','HA / TANK':'HA / TANK','Hectáreas tratadas':'Hectares treated','Productos utilizados':'Products Used','Dato':'Item','Producto 1':'Product 1','Producto 2':'Product 2','Producto 3':'Product 3','Producto 4':'Product 4','Producto 5':'Product 5','Producto / nombre':'Product / name','Mezcla en tanque':'Tank mix','Cantidad por hectárea aplicada por producto':'Quantity per hectare applied','Cantidad total de producto utilizado':'Total product used','Total de litros utilizados':'Total liters used','Fuente de agua (si no hay, escribir 450)':'Water source (if none, enter 450)','Condiciones climáticas':'Weather conditions','Soleado':'Sunny','Nublado':'Cloudy','Caliente':'Hot','Lluvioso':'Rainy','Ventoso':'Windy','Variedades':'Varieties','ALL / TODO':'ALL / ALL','Bloque tratado':'Treated block','Guardar reporte':'Save report','Vista previa / PDF':'Preview / PDF','Compartir':'Share','Enviar por correo':'Send by email','Enviar por WhatsApp':'Send by WhatsApp','Reportes guardados':'Saved reports','Selecciona un reporte para consultarlo, editarlo o compartirlo.':'Select a report to view, edit, or share it.','Todavía no hay reportes guardados.':'There are no saved reports yet.','Los reportes se guardan en este dispositivo y navegador. Para conservarlos, no borres los datos del navegador. La opción PDF abre la ventana de impresión: elige “Guardar como PDF”.':'Reports are saved on this device and browser. Do not clear browser data to keep them. PDF opens the print dialog: choose “Save as PDF”.'};
+function translateLabelNodes(lang){document.querySelectorAll('label.field').forEach(el=>{let node=[...el.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());if(!node)return;if(!el.dataset.esLabel)el.dataset.esLabel=node.textContent.trim();let es=el.dataset.esLabel;node.textContent=' '+(lang==='en'?(translations[es]||es):es)});}
+function translateTextNodes(lang){const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){if(node.parentElement.closest('script,style,input,textarea'))continue;if(!node.parentElement.dataset.esText)node.parentElement.dataset.esText=node.textContent;const es=node.parentElement.dataset.esText.trim();if(translations[es])node.textContent=node.textContent.replace(node.textContent.trim(),lang==='en'?translations[es]:es)} }
+function toggleLanguage(){appLanguage=appLanguage==='es'?'en':'es';localStorage.setItem('vergeThompsonLanguage',appLanguage);applyLanguage()}
+function applyLanguage(){document.documentElement.lang=appLanguage;$('langToggle').textContent=appLanguage==='es'?'EN English':'ES Español';$('menuToggle').textContent=appLanguage==='es'?'☰ Menú':'☰ Menu';translateLabelNodes(appLanguage);translateTextNodes(appLanguage);$('temperature').placeholder=appLanguage==='es'?'Ej. 22':'E.g. 22';$('orchard').placeholder=appLanguage==='es'?'Nombre de la huerta':'Orchard name';$('operator').placeholder=appLanguage==='es'?'Escribe el nombre del operador':'Enter operator name';const names={new:['＋ Nuevo reporte','＋ New report'],save:['Guardar reporte','Save report'],history:['Historial de reportes','Report history'],pdf:['Exportar a PDF','Export to PDF'],email:['Enviar por correo','Send by email'],whatsapp:['Enviar por WhatsApp','Send by WhatsApp'],export:['Exportar todos (respaldo)','Export all (backup)'],import:['Importar respaldo','Import backup']};document.querySelectorAll('[data-action]').forEach(b=>b.textContent=names[b.dataset.action][appLanguage==='es'?0:1]);$('status').textContent=appLanguage==='es'?'Reportes de fumigación':'Spray Reports';}
+function toggleMenu(){const pop=$('menuPop');pop.classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',pop.classList.contains('open')?'true':'false')}
+function menuAction(action){$('menuPop').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');if(action==='new')newReport();if(action==='save')saveReport();if(action==='history')showSaved();if(action==='pdf')previewPDF();if(action==='export')exportBackup();if(action==='import')$('importFile').click()}
+function exportBackup(){const data={app:'Verger Thompson',version:1,exportedAt:new Date().toISOString(),reports:allReports()};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Verger-Thompson-respaldo-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);alert(appLanguage==='es'?'Respaldo exportado. Guarda el archivo en un lugar seguro.':'Backup exported. Save the file somewhere safe.')}
+function importBackup(event){const file=event.target.files&&event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);const incoming=Array.isArray(data)?data:data.reports;if(!Array.isArray(incoming))throw new Error('invalid');if(!confirm((appLanguage==='es'?'Se importarán ':'Import ')+incoming.length+(appLanguage==='es'?' reportes. Los reportes con el mismo ID se actualizarán. ¿Continuar?':' reports. Reports with matching IDs will be updated. Continue?')))return;const map=new Map(allReports().map(o=>[o.id,o]));incoming.forEach((o,i)=>{if(o&&typeof o==='object'){if(!o.id)o.id='import-'+Date.now()+'-'+i;map.set(o.id,o)}});storeReports([...map.values()].sort((a,b)=>(b.savedAt||'').localeCompare(a.savedAt||'')));renderSaved();alert(appLanguage==='es'?'Respaldo importado correctamente.':'Backup imported successfully.')}catch(e){alert(appLanguage==='es'?'No se pudo leer el respaldo. Selecciona un archivo JSON válido de Verger Thompson.':'Could not read backup. Select a valid Verger Thompson JSON file.')}finally{$('importFile').value=''}};reader.readAsText(file)}
+
+$('date').value=today();renderSaved();hydrateLocalReports();
+applyLanguage();
+
+let deferredInstallPrompt=null;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if(isIOS&&!navigator.standalone)$('installBtn').classList.remove('hidden');
+window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();deferredInstallPrompt=ev;$('installBtn')?.classList.remove('hidden')});
+async function installApp(){if(!deferredInstallPrompt){if(isIOS){alert(appLanguage==='es'?'En iPhone: abre esta página en Safari, toca Compartir y elige “Agregar a inicio”.':'On iPhone: open this page in Safari, tap Share and choose “Add to Home Screen”.');return}alert('En Android, abre el menú ⋮ de Chrome y elige “Instalar aplicación” o “Añadir a pantalla de inicio”.');return}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installBtn')?.classList.add('hidden')}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+
+</script>
+<script src="orders.js"></script>
+<script src="rpt.js"></script>
+<script src="suggest.js"></script>
+</body>
+</html>
